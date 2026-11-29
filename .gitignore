@@ -54,7 +54,6 @@ CLAUDE.local.md
 
 # Local code-intelligence index. A git worktree gets this as a symlink to the
 # original checkout's copy, and a trailing slash would not match that.
-.gitnexus
 .codegraph
 
 # golangci-lint cache, kept per worktree so sibling trees cannot serve each

@@ -45,7 +45,7 @@ tasks:
     desc: 'Blast radius of a symbol, e.g. task codegraph:impact -- NormalizeHost (DEPTH=n to change, default 4)'
     deps: [sync]
     # codegraph's own default depth is 2, which stops before the cobra
-    # constructors and entry points. 4 matches what GitNexus reported.
+    # constructors and entry points. 4 reaches them.
     cmds:
       - codegraph impact --depth {{.DEPTH | default "4"}} {{.CLI_ARGS}}
 
