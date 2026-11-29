@@ -65,6 +65,9 @@ includes:
     taskfile: ./taskfiles/docker.yml
   docs:
     taskfile: ./taskfiles/docs.yml
+  codegraph:
+    taskfile: ./taskfiles/codegraph.yml
+    dir: .
 
 tasks:
   default:
