@@ -20,7 +20,7 @@ func TestGoDirectiveVersion(t *testing.T) {
 		t.Fatal("go directive not found in go.mod")
 	}
 
-	const want = "1.27.0"
+	const want = "1.27.4"
 	if got := string(match[1]); got != want {
 		t.Errorf("go.mod go directive = %q, want %q", got, want)
 	}
