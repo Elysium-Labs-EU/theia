@@ -1,0 +1,70 @@
+version: '3'
+
+# Local code-intelligence index (codegraph, MIT). The index lives in
+# .codegraph/ and is never committed. The include in Taskfile.yml sets
+# `dir: .`, so every command here runs from the repo root, not taskfiles/.
+
+vars:
+  CODEGRAPH_VERSION: 1.6.5
+
+tasks:
+  install:
+    desc: Install the pinned codegraph CLI globally (skips if already at that version)
+    status:
+      - test "$(codegraph --version 2>/dev/null)" = "{{.CODEGRAPH_VERSION}}"
+    cmds:
+      - npm install -g @colbymchenry/codegraph@{{.CODEGRAPH_VERSION}}
+
+  init:
+    desc: Create and build the local codegraph index (kept out of git)
+    deps: [install]
+    status:
+      - test -f .codegraph/codegraph.db
+    cmds:
+      - codegraph init --local-only --yes
+
+  sync:
+    desc: Incrementally update the index after code changes
+    deps: [init]
+    cmds:
+      - codegraph sync
+
+  rebuild:
+    desc: Rebuild the index from scratch (after a codegraph upgrade or corruption)
+    deps: [install]
+    cmds:
+      - codegraph index
+
+  status:
+    desc: Show index statistics and whether the index is up to date
+    deps: [init]
+    cmds:
+      - codegraph status
+
+  impact:
+    desc: 'Blast radius of a symbol, e.g. task codegraph:impact -- NormalizeHost (DEPTH=n to change, default 4)'
+    deps: [sync]
+    # codegraph's own default depth is 2, which stops before the cobra
+    # constructors and entry points. 4 matches what GitNexus reported.
+    cmds:
+      - codegraph impact --depth {{.DEPTH | default "4"}} {{.CLI_ARGS}}
+
+  check:
+    desc: Pre-commit change analysis - sync, list changed files, show affected tests
+    deps: [sync]
+    cmds:
+      - cmd: |
+          CHANGED=$(git diff --name-only HEAD; git ls-files --others --exclude-standard)
+          echo "=== Changed files ==="
+          echo "$CHANGED"
+          echo ""
+          echo "=== Affected test files ==="
+          echo "$CHANGED" | codegraph affected --stdin --quiet
+
+  upgrade:
+    desc: Upgrade codegraph to the latest release, then rebuild the index
+    deps: [install]
+    cmds:
+      - codegraph upgrade
+      - task: rebuild
+      - cmd: echo "Now at $(codegraph --version). Set CODEGRAPH_VERSION in taskfiles/codegraph.yml to this version, or the next install task downgrades it."
