@@ -2,14 +2,92 @@
 
 All notable changes to theia are documented here.
 
-## [Unreleased]
+## [0.0.14] - 2026-12-03
+
+### Bug Fixes
+- Bump go to 1.27.4 and golangci-lint to v2.15.0 (#161) ([`dd9b529`](https://github.com/Elysium-Labs-EU/theia/commit/dd9b529f8acc1595c4db4e894b214ff565c57364))
+- Bump govulncheck to v1.10.0 (#164) ([`a0c5880`](https://github.com/Elysium-Labs-EU/theia/commit/a0c5880421f070436e3cafbdcd36c06be15e8d48))
+
+
+### Features
+- Add codegraph taskfile for install, index, impact and check (#162) ([`da15ff8`](https://github.com/Elysium-Labs-EU/theia/commit/da15ff88917a006ac6c683d542ab5af0525d8995))
+
+
+### Maintenance
+- Bump actions/setup-go from 7.0.0 to 7.1.0 (#159) ([`7983c62`](https://github.com/Elysium-Labs-EU/theia/commit/7983c621fdf7d07579b21cdf2505dce725dcd5e8))
+- Bump crate-ci/typos from 1.50.0 to 1.52.2 (#158) ([`6c9d58a`](https://github.com/Elysium-Labs-EU/theia/commit/6c9d58aa65e545d6dd314cac1f19be890e650ee5))
+- Bump SonarSource/sonarqube-scan-action from 8.2.1 to 8.5.0 (#157) ([`31a88bf`](https://github.com/Elysium-Labs-EU/theia/commit/31a88bf44aa38adedb30dc6f1b0e4d945d6ab6cd))
+- Bump softprops/action-gh-release from 3.0.3 to 3.0.4 (#154) ([`adaf2db`](https://github.com/Elysium-Labs-EU/theia/commit/adaf2db27cec2c2f84f73feeb5f750dab7eab8f4))
+- Bump actions/upload-artifact from 7.0.1 to 7.0.2 (#151) ([`ef3af32`](https://github.com/Elysium-Labs-EU/theia/commit/ef3af32c82d3e149b25c5e142d5a805ff369e789))
+- Bump actions/download-artifact from 8.0.1 to 8.0.2 (#150) ([`7236c30`](https://github.com/Elysium-Labs-EU/theia/commit/7236c301635910f83b5a41f22ea31b944463eb22))
+- Bump the go-dependencies group across 1 directory with 2 updates (#142) ([`a542ee7`](https://github.com/Elysium-Labs-EU/theia/commit/a542ee78c3b51f5685241d3ea40149e4199fec2c))
+- Bump golang.org/x/mod (#166) ([`4671129`](https://github.com/Elysium-Labs-EU/theia/commit/4671129d68bbdd5b4c59a1f8075bc4742c2df475))
+- Bump SonarSource/sonarqube-scan-action from 8.5.0 to 8.5.1 (#165) ([`8910f85`](https://github.com/Elysium-Labs-EU/theia/commit/8910f854748e3742992944221d2fa5ebbd626311))
+- Replace GitNexus with codegraph (#163) ([`56cce81`](https://github.com/Elysium-Labs-EU/theia/commit/56cce81c95ad6c70f92a7ec78711c0ce6acac415))
+
+## [0.0.13-rc.9] - 2026-09-19
+
+### Features
+- Add referrer filtering to stats (#145) ([`ffb7baf`](https://github.com/Elysium-Labs-EU/theia/commit/ffb7baf9887997be39f5014d04d8bbf1701360bb))
+
+
+### Maintenance
+- Bump softprops/action-gh-release from 3.0.2 to 3.0.3 (#138) ([`3519fc9`](https://github.com/Elysium-Labs-EU/theia/commit/3519fc996b2077bc9bb5b41c8c2c601ee3825153))
+
+## [0.0.13-rc.8] - 2026-09-11
+
+### Features
+- Add host/path filtering at ingest and query time (#141) ([`61b7733`](https://github.com/Elysium-Labs-EU/theia/commit/61b773342f662a0fa75981cd381ac1dbf092d452))
+
+## [0.0.13-rc.7] - 2026-09-05
+
+### Bug Fixes
+- Render UserError.Hint, and give stats a sudo hint on lock denial (#137) ([`1dcc708`](https://github.com/Elysium-Labs-EU/theia/commit/1dcc70827420b83960fbb02ce472bd9b5232f766))
+
+## [0.0.13-rc.6] - 2026-09-04
+
+### Bug Fixes
+- Make --db-path default an absolute path shared across subcommands (#135) ([`3a8de9c`](https://github.com/Elysium-Labs-EU/theia/commit/3a8de9cfb4170607a7b129d9c053bbe074503f4c))
+
+## [0.0.13-rc.5] - 2026-09-04
+
+### Bug Fixes
+- Add GOPATH/bin to PATH for Task command access (#131) ([`7d0e07d`](https://github.com/Elysium-Labs-EU/theia/commit/7d0e07dcb75f68c9bdc45d5ee65ef7dc7a115e1e))
+- Record pageviews from malformed nginx request lines (#133) ([`3056547`](https://github.com/Elysium-Labs-EU/theia/commit/3056547f8160b5b1f356af3f8af28c6169b36a46))
+
+
+### Maintenance
+- Bump go directive to 1.27.0 (#113) ([`3196ec3`](https://github.com/Elysium-Labs-EU/theia/commit/3196ec3976da29b8b893cb0b77199a71bca0fb79))
+
+
+### Miscellaneous
+- Convert Makefile to Taskfile (closes #126) (#129) ([`80dee27`](https://github.com/Elysium-Labs-EU/theia/commit/80dee27def4df1a6e292a4f606893996879a1dde))
+
+## [0.0.13-rc.2] - 2026-09-02
+
+### Bug Fixes
+- Harmonize update --pre flag function names and composition with eos (#125) ([`10fde95`](https://github.com/Elysium-Labs-EU/theia/commit/10fde95454251a8bb4405c52a21389aae0679c65))
+
+
+### Maintenance
+- Bump crate-ci/typos from 1.49.0 to 1.50.0 (#124) ([`4561a82`](https://github.com/Elysium-Labs-EU/theia/commit/4561a820996606b5948a83d7012c4e4da8062f76))
+- Ban arrow notation in markdown prose - update to also ban unicode arrows (#128) ([`8253a46`](https://github.com/Elysium-Labs-EU/theia/commit/8253a469536db7268053d282e9f94cac98c48b3e))
+
+## [0.0.13-rc.1] - 2026-08-30
 
 ### Bug Fixes
 - Remove the installer staging dir on exit (#106) ([`0210936`](https://github.com/Elysium-Labs-EU/theia/commit/02109361c0b4b75b55824fbf06e09f4bb1f6b50c))
 
 
+### CI/CD
+- SHA-pin the 21 floating GitHub Action references (#119) ([`225cd7c`](https://github.com/Elysium-Labs-EU/theia/commit/225cd7ced5fafda9d0fb0507353fbfa8ab0807f2))
+
+
 ### Features
 - Add ADR and GitNexus skills (#117) ([`89713dc`](https://github.com/Elysium-Labs-EU/theia/commit/89713dc6cd118b79e0c555d05f026877ade11097))
+- Add tag-guard job to block re-tagging a released version (#118) ([`248c754`](https://github.com/Elysium-Labs-EU/theia/commit/248c754daa76df669565782bca2509fb84f80bd6))
+- Adopt git-cliff changelog, matching eos/argus/themis (#120) ([`f6f6004`](https://github.com/Elysium-Labs-EU/theia/commit/f6f6004aabd6a4a238274f1cbe85861dd60ac94e))
+- Add theia diagnose command (#123) ([`b45754c`](https://github.com/Elysium-Labs-EU/theia/commit/b45754c2ca9143b0a0958720f85bae244c764479))
 
 
 ### Maintenance
@@ -18,6 +96,7 @@ All notable changes to theia are documented here.
 - Drop the dead AGENTS.md rule and anchor the binary ignore (#105) ([`49e14f2`](https://github.com/Elysium-Labs-EU/theia/commit/49e14f254da37c02cc892dac0f96b6c4cd3c3862))
 - Pin golangci-lint to v2.12.2 from single source file (#111) ([`248c90b`](https://github.com/Elysium-Labs-EU/theia/commit/248c90bbd352516d7e92701fe86ad383bfe492ee))
 - Narrow .claude/ gitignore to local/runtime state only (#116) ([`0498a33`](https://github.com/Elysium-Labs-EU/theia/commit/0498a336737ce7c134a7c7f583ff3fdd8f1b5a0d))
+- Ban arrow notation in markdown prose (#121) ([`43cec40`](https://github.com/Elysium-Labs-EU/theia/commit/43cec4066ebeeeebb95755da2ae3f8d102a9d9dc))
 
 
 ### Miscellaneous
