@@ -1,6 +1,6 @@
 module github.com/Elysium-Labs-EU/theia
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/charmbracelet/lipgloss v1.1.1
