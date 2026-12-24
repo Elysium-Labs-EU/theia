@@ -6,7 +6,7 @@ version: '3'
 
 tasks:
   setup:
-    desc: Install dev tools (golangci-lint, nilaway, go-crap, gitleaks, govulncheck) and git hooks
+    desc: Install dev tools (golangci-lint, lefthook, nilaway, go-crap, gitleaks, govulncheck) and git hooks
     cmds:
       - task: install-tool-version-checked
         vars:
@@ -18,6 +18,15 @@ tasks:
           NAME: git-cliff
           INSTALL: cargo install git-cliff
           FALLBACK_MSG: "cargo not found -- install git-cliff manually: https://git-cliff.org/docs/installation"
+      # lefthook.yml's min_version is the single source of the pinned version.
+      - |
+        version=$(sed -n 's/^min_version: //p' lefthook.yml)
+        if [ "$(lefthook version 2>/dev/null)" = "$version" ]; then
+          echo "lefthook $version already installed, skipping"
+        else
+          echo "Installing lefthook $version..."
+          go install "github.com/evilmartians/lefthook/v2@v$version"
+        fi
       - task: install-tool-go
         vars: {NAME: nilaway, DESC: "nilaway (nil pointer static analysis)", INSTALL: "go install go.uber.org/nilaway/cmd/nilaway@latest"}
       - task: install-tool-go

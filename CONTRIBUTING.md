@@ -12,7 +12,7 @@ cd theia
 task setup:setup
 ```
 
-`task setup:setup` installs the development toolchain (golangci-lint, nilaway, go-crap). Run `task --list` to see all available tasks; always prefer a Task task over raw `go` or tool commands.
+`task setup:setup` installs the development toolchain (golangci-lint, lefthook, nilaway, go-crap). Run `task --list` to see all available tasks; always prefer a Task task over raw `go` or tool commands.
 
 ## Making Changes
 
