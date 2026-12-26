@@ -2,6 +2,15 @@
 
 All notable changes to theia are documented here.
 
+## [0.0.15] - 2026-12-22
+
+### Maintenance
+- Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#168) ([`a43124b`](https://github.com/Elysium-Labs-EU/theia/commit/a43124b48e12d7a1476f054737dda54cc180d062))
+- Bump crate-ci/typos from 1.52.2 to 1.53.0 (#169) ([`dee3a30`](https://github.com/Elysium-Labs-EU/theia/commit/dee3a307f92cfca5b4861f82560411fe84b9b373))
+- Bump github.com/charmbracelet/lipgloss (#170) ([`ce02492`](https://github.com/Elysium-Labs-EU/theia/commit/ce024928f005e5552f33bb4cbdce5ffae87139b1))
+- Bump Go to 1.27.5 (#172) ([`eb0b36d`](https://github.com/Elysium-Labs-EU/theia/commit/eb0b36dd8044423d9bd8dbb33f7a9163cdcdd4a1))
+- Bump golang.org/x/mod (#171) ([`2bf93cb`](https://github.com/Elysium-Labs-EU/theia/commit/2bf93cb553f4b601484576faddc74ef4eb783943))
+
 ## [0.0.14] - 2026-12-03
 
 ### Bug Fixes
