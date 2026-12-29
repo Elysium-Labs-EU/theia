@@ -50,7 +50,7 @@ tasks:
       - nilaway ./...
 
   crap:
-    desc: 'Change-scoped CRAP gate (fails only on functions this change modified; requires: go install github.com/padiazg/go-crap@latest)'
+    desc: 'Change-scoped CRAP gate (fails only on functions this change modified; requires: task setup:setup)'
     deps: [":test:coverage-check"]
     cmds:
       - echo "Running change-scoped go-crap CRAP gate..."
@@ -62,7 +62,7 @@ tasks:
     cmds:
       - echo "Running whole-repo go-crap CRAP report..."
       - 'command -v go-crap >/dev/null 2>&1 || { echo "go-crap not found. Run: task setup:setup"; exit 1; }'
-      - go-crap scan
+      - go-crap scan ./...
 
   govulncheck:
     desc: 'Reachability-aware vulnerability scan (complements OSV-Scanner''s lockfile-only scan)'

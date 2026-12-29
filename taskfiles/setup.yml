@@ -29,8 +29,16 @@ tasks:
         fi
       - task: install-tool-go
         vars: {NAME: nilaway, DESC: "nilaway (nil pointer static analysis)", INSTALL: "go install go.uber.org/nilaway/cmd/nilaway@latest"}
-      - task: install-tool-go
-        vars: {NAME: go-crap, DESC: "go-crap (change-risk analysis)", INSTALL: "go install github.com/padiazg/go-crap@latest"}
+      # Keep in step with the go-crap install in .github/workflows/ci.yml.
+      - |
+        version=v0.5.1
+        have=$(go version -m "$(command -v go-crap || true)" 2>/dev/null | awk '$1 == "mod" {print $3}' || true)
+        if [ "$have" = "$version" ]; then
+          echo "go-crap $version already installed, skipping"
+        else
+          echo "Installing go-crap $version..."
+          go install "github.com/padiazg/go-crap@$version"
+        fi
       - task: install-tool-go
         vars: {NAME: gitleaks, DESC: "gitleaks (secret scanning)", INSTALL: "go install github.com/zricethezav/gitleaks/v8@latest"}
       - task: install-tool-go

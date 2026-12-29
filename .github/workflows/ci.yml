@@ -150,7 +150,7 @@ jobs:
           echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
 
       - name: Install go-crap
-        run: go install github.com/padiazg/go-crap@eafaa809d9a128b98cb9786aa498f56a04c79bd9 # v0.5.0
+        run: go install github.com/padiazg/go-crap@19a17d94c550b6f4787065ea48981780f6810e52 # v0.5.1
 
       - name: Run crap gate
         run: task lint:crap
