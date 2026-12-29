@@ -27,6 +27,11 @@ tasks:
     cmds:
       - bash scripts/check-arrow-notation.sh
 
+  check-adr-ids:
+    desc: Fail if two decision records under docs/adr share an id
+    cmds:
+      - bash scripts/check-adr-ids.sh
+
   check-golangci-pin:
     desc: Fail if the golangci-lint version has drifted from .golangci-lint-version anywhere
     cmds:
