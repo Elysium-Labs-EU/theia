@@ -91,6 +91,7 @@ tasks:
       - task: lint:secrets
       - task: lint:check-file-size
       - task: lint:check-arrow-notation
+      - task: lint:check-adr-ids
       - task: lint:check-golangci-pin
       - task: lint:check-action-pins
       - echo "All CI checks passed!"
